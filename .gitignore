@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+qa-evidence/*.tmp
+*.log
+.claude/
+.taste-skill/
