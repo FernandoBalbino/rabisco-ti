@@ -77,7 +77,7 @@ const robos: { nome: string; s: S }[] = [];
 for (const nome of NOMES) {
   const s = await conectar();
   const r = await emitir<{ ok: boolean }>(s, 'aluno:entrar', { code, nome });
-  if (!r.ok) throw new Error(`robô ${nome} não entrou`);
+  if (!r.ok) throw new Error(`robô ${nome} não entrou: ${JSON.stringify(r)}`);
   robos.push({ nome, s });
 }
 await esperar(800);

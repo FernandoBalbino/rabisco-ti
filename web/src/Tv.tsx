@@ -256,7 +256,12 @@ function QuadroTv({ sala, autor }: { sala: Publico; autor: string }) {
     const ctxTopo = t.getContext('2d')!;
     const marcar = () => setVazio(q.vazio);
     const onTraco = (x: Parameters<Quadro['traco']>[0]) => (q.traco(x), marcar());
-    const onOp = (o: Parameters<Quadro['op']>[0]) => (q.op(o), marcar());
+    // A prévia da forma é volátil (pode se perder): a forma definitiva sempre limpa a camada de prévia.
+    const onOp = (o: Parameters<Quadro['op']>[0]) => {
+      if (o.t === 'l' || o.t === 'r' || o.t === 'o') previa(ctxTopo, null);
+      q.op(o);
+      marcar();
+    };
     const onPrevia = (f: Parameters<typeof previa>[1]) => previa(ctxTopo, f);
     const onQuadro = (log: Parameters<Quadro['carregar']>[0]) => {
       q.carregar(log);
